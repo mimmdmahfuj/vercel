@@ -1,36 +1,348 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমার সিম্পল ওয়েবসাইট</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>অ্যাপলেট গেম — AI Mode</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#f5f0e6;--board-bg:#fefcf7;--green-deep:#1a6b3c;--green-mid:#27a055;
+  --green-light:#d4edda;--green-pale:#e8f5ec;--gold:#c8960c;--gold-light:#f5d76e;
+  --red:#d94040;--red-light:#fce4e4;--blue:#2e7dd1;--blue-light:#dce9f7;
+  --text:#2c2c2c;--text-muted:#7a7a7a;--border:#d5cdb8;--shadow:rgba(40,80,40,0.12);
+  --radius:12px;--font:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--font);color:var(--text);background:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 85%,rgba(26,107,60,0.06) 0%,transparent 40%),
+    radial-gradient(circle at 85% 15%,rgba(200,150,12,0.05) 0%,transparent 40%);}
+
+/* ====== মূল লেআউট ====== */
+.game-wrap{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative;}
+
+/* ====== হেডার ====== */
+.header{background:linear-gradient(135deg,var(--green-deep),#14552e);color:#fff;
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 3px 12px var(--shadow);flex-shrink:0;position:relative;z-index:5;}
+.header-title{font-size:1.1rem;font-weight:700;letter-spacing:.3px;}
+.header-title span{font-size:.75rem;font-weight:400;opacity:.8;margin-left:6px;
+  background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:20px;}
+.header-info{display:flex;align-items:center;gap:12px;}
+.header-stat{text-align:center;font-size:.65rem;opacity:.85;line-height:1.3;}
+.header-stat b{display:block;font-size:.95rem;opacity:1;}
+
+/* ====== খেলা শুরু ব্যানার ====== */
+.start-banner{text-align:center;padding:10px 0 6px;flex-shrink:0;}
+.start-banner h2{font-size:1.3rem;font-weight:700;color:var(--green-deep);
+  text-shadow:0 1px 0 rgba(255,255,255,0.6);}
+.start-banner p{font-size:.75rem;color:var(--text-muted);margin-top:2px;}
+
+/* ====== বোর্ড এরিয়া ====== */
+.board-area{flex:1;display:flex;align-items:center;justify-content:center;
+  padding:8px 12px;min-height:0;overflow:hidden;}
+.board-frame{background:var(--board-bg);border:2.5px solid var(--border);border-radius:16px;
+  padding:10px;box-shadow:0 4px 20px var(--shadow),inset 0 1px 0 rgba(255,255,255,0.8);
+  position:relative;width:100%;max-width:400px;}
+.board-grid{display:grid;gap:4px;width:100%;}
+
+/* ====== সেল / টাইল ====== */
+.cell{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(.7rem,2.2vw,.9rem);font-weight:600;position:relative;cursor:default;
+  transition:all .25s ease;border:1.5px solid transparent;user-select:none;}
+.cell-normal{background:linear-gradient(145deg,#fff,#f0ece2);border-color:#e0dacb;color:var(--text-muted);}
+.cell-start{background:linear-gradient(145deg,#27a055,#1a6b3c);border-color:#15703a;color:#fff;
+  box-shadow:0 2px 8px rgba(26,107,60,0.3);}
+.cell-wisdom{background:linear-gradient(145deg,#fff8dc,#fef3c7);border-color:var(--gold);color:var(--gold);
+  box-shadow:0 2px 8px rgba(200,150,12,0.15);}
+.cell-trial{background:linear-gradient(145deg,#fce4e4,#f8d0d0);border-color:#e08080;color:var(--red);
+  box-shadow:0 2px 8px rgba(217,64,64,0.12);}
+.cell-finish{background:linear-gradient(145deg,var(--gold-light),var(--gold));border-color:#a07808;
+  color:#5a3e00;font-weight:700;box-shadow:0 2px 12px rgba(200,150,12,0.35);
+  animation:finishGlow 2s ease-in-out infinite;}
+@keyframes finishGlow{0%,100%{box-shadow:0 2px 12px rgba(200,150,12,0.35);}50%{box-shadow:0 4px 20px rgba(200,150,12,0.55);}}
+.cell .cell-icon{font-size:clamp(.55rem,1.8vw,.75rem);position:absolute;top:3px;right:4px;opacity:.7;}
+.cell-wisdom .cell-icon{color:var(--gold);}
+.cell-trial .cell-icon{color:var(--red);}
+.cell-start .cell-icon{color:rgba(255,255,255,0.7);}
+.cell-finish .cell-icon{color:#5a3e00;}
+.cell.active-cell{border-color:var(--green-mid);box-shadow:0 0 0 2px rgba(39,160,85,0.3);}
+
+/* ====== গুটি / টোকেন ====== */
+.token{position:absolute;width:clamp(22px,6vw,32px);height:clamp(22px,6vw,32px);border-radius:50%;
+  z-index:10;transform:translate(-50%,-50%);transition:left .22s cubic-bezier(.4,0,.2,1),
+  top .22s cubic-bezier(.4,0,.2,1);
+  display:flex;align-items:center;justify-content:center;font-size:clamp(.5rem,1.5vw,.7rem);
+  font-weight:700;color:#fff;border:2.5px solid rgba(255,255,255,0.9);
+  box-shadow:0 3px 10px rgba(0,0,0,0.25);}
+.token-p1{background:radial-gradient(circle at 35% 30%,#f06060,var(--red),#a02020);
+  text-shadow:0 1px 2px rgba(0,0,0,0.3);}
+.token-p2{background:radial-gradient(circle at 35% 30%,#60a8f0,var(--blue),#1858a0);
+  text-shadow:0 1px 2px rgba(0,0,0,0.3);}
+.token-offset-p1{transform:translate(calc(-50% - 7px),calc(-50% - 7px));}
+.token-offset-p2{transform:translate(calc(-50% + 7px),calc(-50% + 7px));}
+
+/* ====== ফুটার / কন্ট্রোল ====== */
+.footer{flex-shrink:0;padding:10px 16px 16px;display:flex;align-items:center;gap:12px;
+  background:linear-gradient(to top,rgba(245,240,230,0.95),rgba(245,240,230,0.7));}
+.dice-box{width:52px;height:52px;flex-shrink:0;background:#fff;border:2px solid var(--border);
+  border-radius:12px;display:grid;grid-template-areas:"a b c""d e f""g h i";
+  padding:6px;box-shadow:0 2px 8px var(--shadow);cursor:pointer;position:relative;}
+.dice-box.rolling{animation:diceShake .5s ease-in-out;}
+@keyframes diceShake{
+  0%{transform:rotate(0) scale(1);}20%{transform:rotate(18deg) scale(1.08);}
+  40%{transform:rotate(-14deg) scale(1.04);}60%{transform:rotate(10deg) scale(1.06);}
+  80%{transform:rotate(-5deg) scale(1.01);}100%{transform:rotate(0) scale(1);}
+}
+.ddot{width:7px;height:7px;border-radius:50%;align-self:center;justify-self:center;
+  background:var(--green-deep);opacity:0;transition:opacity .12s;}
+.ddot.show{opacity:1;}
+.da{grid-area:a;}.db{grid-area:b;}.dc{grid-area:c;}
+.dd{grid-area:d;}.de{grid-area:e;}.df{grid-area:f;}
+.dg{grid-area:g;}.dh{grid-area:h;}.di{grid-area:i;}
+
+.turn-info{flex:1;text-align:center;}
+.turn-info .label{font-size:.7rem;color:var(--text-muted);}
+.turn-info .name{font-size:1rem;font-weight:700;display:block;margin-top:1px;}
+.turn-info .name.p1-color{color:var(--red);}
+.turn-info .name.p2-color{color:var(--blue);}
+
+.btn-roll{flex-shrink:0;background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+  color:#fff;border:none;border-radius:12px;padding:14px 22px;font-family:var(--font);
+  font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(26,107,60,0.3);
+  display:flex;align-items:center;gap:8px;transition:all .2s ease;min-width:120px;justify-content:center;}
+.btn-roll:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 16px rgba(26,107,60,0.4);}
+.btn-roll:active:not(:disabled){transform:translateY(0);}
+.btn-roll:disabled{opacity:.45;cursor:not-allowed;transform:none;}
+.btn-roll i{font-size:1.1rem;}
+
+/* ====== প্রশ্ন মোডাল ====== */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.modal-bg.show{opacity:1;pointer-events:auto;}
+.modal{background:#fff;border-radius:20px;width:min(400px,92vw);max-height:82vh;overflow-y:auto;
+  padding:24px 20px;box-shadow:0 16px 48px rgba(0,0,0,0.2);
+  transform:translateY(16px) scale(0.96);transition:transform .3s ease;}
+.modal-bg.show .modal{transform:translateY(0) scale(1);}
+.modal-cat{display:inline-block;font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:20px;
+  margin-bottom:12px;letter-spacing:.5px;}
+.mc-quran{background:#d4edda;color:#155724;}
+.mc-hadith{background:#fff3cd;color:#856404;}
+.mc-history{background:#dce9f7;color:#15507a;}
+.mc-ethics{background:#e8daef;color:#6c3483;}
+.mc-scientists{background:#fde8d0;color:#a0522d;}
+.modal-q{font-size:1.05rem;font-weight:500;line-height:1.7;color:var(--text);margin-bottom:18px;}
+.modal-timer{display:flex;align-items:center;justify-content:flex-end;margin-bottom:12px;}
+.timer-ring{width:38px;height:38px;position:relative;}
+.timer-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.timer-ring circle{fill:none;stroke-width:3;}
+.tr-bg{stroke:#e8e4da;}.tr-fg{stroke:var(--green-mid);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s;}
+.tr-fg.danger{stroke:var(--red);}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:var(--green-deep);}
+.timer-num.danger{color:var(--red);}
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:#fafaf5;
+  font-family:var(--font);font-size:.88rem;color:var(--text);cursor:pointer;text-align:left;
+  transition:all .2s ease;font-weight:500;}
+.opt:hover:not(:disabled){border-color:var(--green-mid);background:var(--green-pale);}
+.opt.correct{border-color:var(--green-mid);background:var(--green-light);color:#155724;}
+.opt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.opt:disabled{cursor:default;}
+.ai-think{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;
+  background:var(--blue-light);border:1px solid #b0cceb;margin-bottom:12px;font-size:.82rem;color:#1858a0;}
+.ai-think i{animation:pulse 1s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* ====== টোস্ট ====== */
+.toast-wrap{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:200;
+  display:flex;flex-direction:column;gap:6px;pointer-events:none;width:min(340px,88vw);}
+.toast{padding:10px 18px;border-radius:10px;font-size:.82rem;font-weight:600;text-align:center;
+  pointer-events:auto;animation:tIn .35s ease,tOut .35s ease 2.2s forwards;box-shadow:0 4px 16px rgba(0,0,0,0.15);}
+.toast-wisdom{background:#fef9e7;border:1px solid #f0d060;color:#8a6d00;}
+.toast-trial{background:#fdf0f0;border:1px solid #f0a0a0;color:#a02020;}
+.toast-info{background:#f0faf3;border:1px solid #a0d8b0;color:#1a6b3c;}
+@keyframes tIn{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes tOut{to{opacity:0;transform:translateY(-14px);}}
+
+/* ====== রেজাল্ট ====== */
+.result-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);
+  z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .35s;}
+.result-overlay.show{opacity:1;pointer-events:auto;}
+.result-card{background:#fff;border-radius:20px;padding:32px 24px;text-align:center;
+  width:min(380px,88vw);box-shadow:0 20px 60px rgba(0,0,0,0.2);
+  transform:scale(0.9);transition:transform .35s ease;}
+.result-overlay.show .result-card{transform:scale(1);}
+.result-card .r-icon{font-size:3rem;margin-bottom:8px;}
+.result-card .r-title{font-size:1.5rem;font-weight:700;margin-bottom:4px;}
+.result-card .r-title.win{color:var(--green-deep);}
+.result-card .r-title.lose{color:var(--red);}
+.result-card .r-sub{font-size:.85rem;color:var(--text-muted);margin-bottom:20px;}
+.result-stars{font-size:1.6rem;margin-bottom:18px;letter-spacing:4px;}
+.result-stars .on{color:var(--gold);}.result-stars .off{color:#ddd;}
+.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+.rs-item{padding:10px;border-radius:8px;background:#f8f6f0;border:1px solid var(--border);}
+.rs-val{font-size:1.2rem;font-weight:700;color:var(--green-deep);}
+.rs-lbl{font-size:.68rem;color:var(--text-muted);margin-top:2px;}
+.result-btns{display:flex;flex-direction:column;gap:8px;}
+.rbtn{padding:12px;border-radius:10px;border:none;font-family:var(--font);font-size:.9rem;
+  font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;
+  justify-content:center;gap:8px;}
+.rbtn-primary{background:var(--green-mid);color:#fff;box-shadow:0 2px 8px rgba(26,107,60,0.25);}
+.rbtn-primary:hover{background:var(--green-deep);}
+.rbtn-secondary{background:#f0ece2;color:var(--text);border:1px solid var(--border);}
+.rbtn-secondary:hover{background:#e8e4d8;}
+
+/* ====== লেভেল সিলেক্ট ====== */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:scale(0.97);z-index:1;}
+.screen.active{opacity:1;pointer-events:auto;transform:scale(1);z-index:10;}
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(320px,82vw);margin:16px 0;}
+.lv-card{aspect-ratio:1;border-radius:14px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;cursor:pointer;transition:all .25s;position:relative;}
+.lv-card.open{background:#fff;border:2px solid var(--border);box-shadow:0 2px 10px var(--shadow);}
+.lv-card.open:hover{border-color:var(--green-mid);transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+.lv-card.shut{background:#eee;border:1.5px solid #ddd;cursor:not-allowed;opacity:.6;}
+.lv-num{font-size:1.8rem;font-weight:700;color:var(--green-deep);}
+.lv-card.shut .lv-num{color:#bbb;}
+.lv-label{font-size:.65rem;color:var(--text-muted);margin-top:2px;}
+.lv-stars{margin-top:4px;font-size:.6rem;color:#ddd;letter-spacing:1px;}
+.lv-stars .on{color:var(--gold);}
+.lv-lock{position:absolute;top:6px;right:6px;font-size:.65rem;color:#bbb;}
+
+.mode-grid{display:flex;flex-direction:column;gap:12px;width:min(340px,86vw);margin:16px 0;}
+.mode-card{padding:20px;border-radius:14px;background:#fff;border:2px solid var(--border);
+  cursor:pointer;transition:all .25s;box-shadow:0 2px 8px var(--shadow);}
+.mode-card:hover{border-color:var(--green-mid);transform:translateY(-2px);}
+.mode-card h3{font-size:1.15rem;font-weight:700;color:var(--green-deep);margin-bottom:4px;}
+.mode-card p{font-size:.78rem;color:var(--text-muted);line-height:1.5;}
+
+.sect-title{font-size:1.3rem;font-weight:700;color:var(--green-deep);margin-bottom:4px;}
+.sect-sub{font-size:.8rem;color:var(--text-muted);margin-bottom:8px;}
+.back-btn{background:none;border:none;font-family:var(--font);font-size:.85rem;color:var(--text-muted);
+  cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:12px;}
+.back-btn:hover{color:var(--green-deep);}
+
+/* ====== AI মিটার ====== */
+.ai-bar{display:flex;align-items:center;gap:6px;font-size:.65rem;color:var(--text-muted);}
+.ai-track{width:50px;height:5px;background:#e8e4da;border-radius:3px;overflow:hidden;}
+.ai-fill{height:100%;background:var(--blue);border-radius:3px;transition:width .4s;}
+
+/* ====== সাউন্ড বাটন ====== */
+.snd-btn{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1rem;cursor:pointer;padding:4px;}
+.snd-btn:hover{color:#fff;}
+
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}}
+@media(max-height:600px){
+  .header{padding:8px 12px;}.start-banner{padding:6px 0 4px;}
+  .start-banner h2{font-size:1.1rem;}.board-area{padding:4px 10px;}
+  .footer{padding:8px 12px 12px;}.btn-roll{padding:12px 16px;font-size:.85rem;}
+}
+</style>
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">MyBrand</div>
-            <ul>
-                <li><a href="#home">হোম</a></li>
-                <li><a href="#about">আমার সম্পর্কে</a></li>
-                <li><a href="#contact">যোগাযোগ</a></li>
-            </ul>
-        </nav>
+
+<!-- ====== মেনু স্ক্রিন ====== -->
+<section id="scr-menu" class="screen active">
+  <div style="text-align:center;padding:20px;">
+    <div style="width:80px;height:80px;margin:0 auto 16px;border-radius:50%;
+      background:linear-gradient(135deg,var(--green-mid),var(--green-deep));
+      display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(26,107,60,0.3);">
+      <i class="fa-solid fa-mosque" style="font-size:2rem;color:#fff;"></i>
+    </div>
+    <h1 style="font-size:1.8rem;font-weight:700;color:var(--green-deep);margin-bottom:2px;">অ্যাপলেট গেম</h1>
+    <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:28px;">ইসলামী জ্ঞান বোর্ড গেম</p>
+    <div style="display:flex;flex-direction:column;gap:10px;width:min(260px,70vw);margin:0 auto;">
+      <button class="rbtn rbtn-primary" onclick="goMode()" style="padding:14px;"><i class="fa-solid fa-play"></i> খেলা শুরু</button>
+      <button class="rbtn rbtn-secondary" onclick="goLevels()"><i class="fa-solid fa-layer-group"></i> লেভেল নির্বাচন</button>
+    </div>
+  </div>
+</section>
+
+<!-- ====== লেভেল সিলেক্ট ====== -->
+<section id="scr-levels" class="screen">
+  <div style="text-align:center;">
+    <h2 class="sect-title">লেভেল নির্বাচন</h2>
+    <p class="sect-sub">জিতলে পরের লেভেল আনলক হবে</p>
+    <div class="level-grid" id="lv-grid"></div>
+    <button class="back-btn" onclick="goMenu()"><i class="fa-solid fa-arrow-left"></i> ফিরে যান</button>
+  </div>
+</section>
+
+<!-- ====== মোড সিলেক্ট ====== -->
+<section id="scr-mode" class="screen">
+  <div style="text-align:center;">
+    <h2 class="sect-title">মোড নির্বাচন</h2>
+    <p class="sect-sub">লেভেল: <b id="mode-lv-lbl">1</b></p>
+    <div class="mode-grid">
+      <div class="mode-card" tabindex="0" onclick="startGame('pvp')">
+        <h3><i class="fa-solid fa-users" style="margin-right:6px;color:var(--red);"></i>মানুষ vs মানুষ</h3>
+        <p>একই ডিভাইসে দুইজন খেলোয়াড় পালা করে খেলবে।</p>
+      </div>
+      <div class="mode-card" tabindex="0" onclick="startGame('pve')">
+        <h3><i class="fa-solid fa-robot" style="margin-right:6px;color:var(--blue);"></i>মানুষ vs AI</h3>
+        <p>স্মার্ট বটের বিরুদ্ধে চ্যালেঞ্জ করুন। লেভেল বাড়লে AI আরও শক্তিশালী হয়।</p>
+      </div>
+    </div>
+    <button class="back-btn" onclick="goLevels()"><i class="fa-solid fa-arrow-left"></i> ফিরে যান</button>
+  </div>
+</section>
+
+<!-- ====== গেম স্ক্রিন ====== -->
+<section id="scr-game" class="screen" style="justify-content:stretch;">
+  <div class="game-wrap">
+    <header class="header">
+      <div class="header-title">অ্যাপলেট গেম <span>AI Mode</span></div>
+      <div class="header-info">
+        <div class="ai-bar" id="ai-bar" style="display:none;">
+          <span>AI</span>
+          <div class="ai-track"><div class="ai-fill" id="ai-fill"></div></div>
+        </div>
+        <div class="header-stat"><b id="h-p1">0</b>লাল</div>
+        <div class="header-stat"><b id="h-p2">0</b>নীল</div>
+        <button class="snd-btn" id="snd-btn" onclick="toggleSound()" aria-label="সাউন্ড">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+      </div>
     </header>
+    <div class="start-banner">
+      <h2>খেলা শুরু</h2>
+      <p id="level-hint">লেভেল 1 — ২০টি ঘর</p>
+    </div>
+    <div class="board-area">
+      <div class="board-frame" id="board-frame">
+        <div class="board-grid" id="board-grid"></div>
+        <div class="token token-p1" id="tok-0">ল</div>
+        <div class="token token-p2" id="tok-1">ন</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="dice-box" id="dice" onclick="rollDice()">
+        <span class="ddot da"></span><span class="ddot db"></span><span class="ddot dc"></span>
+        <span class="ddot dd"></span><span class="ddot de"></span><span class="ddot df"></span>
+        <span class="ddot dg"></span><span class="ddot dh"></span><span class="ddot di"></span>
+      </div>
+      <div class="turn-info">
+        <span class="label">এখন পালা</span>
+        <span class="name p1-color" id="turn-name">খেলোয়াড় ১ (লাল)</span>
+      </div>
+      <button class="btn-roll" id="btn-roll" onclick="rollDice()">
+        <i class="fa-solid fa-dice"></i> আরো ডিক
+      </button>
+    </div>
+  </div>
+</section>
 
-    <section id="home" class="hero">
-        <h1>আমার ওয়েবসাইটে স্বাগতম!</h1>
-        <p>এটি ভার্সেল (Vercel) দিয়ে হোস্ট করা একটি অতি সহজ ও সুন্দর ওয়েবসাইট।</p>
-        <a href="#about" class="btn">আরও জানুন</a>
-    </section>
+<!-- ====== প্রশ্ন মোডাল ====== -->
+<div class="modal-bg" id="q-modal">
+  <div class="modal" id="q-modal-inner"></div>
+</div>
 
-    <section id="about" class="about">
-        <h2>আমার সম্পর্কে</h2>
-        <p>আমি একজন ওয়েব ডেভলপার। এখানে আমি বিভিন্ন ওয়েব প্রজেক্ট তৈরি করি এবং শেয়ার করি।</p>
-    </section>
-
-    <footer>
-        <p>&copy; 2026 সর্বস্বত্ব সংরক্ষিত।</p>
-    </footer>
-</body>
-</html>
+<!-- ====== রেজাল্ট ====== -->
+<div class="result-overla
