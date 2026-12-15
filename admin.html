@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন প্যানেল — Md. Mahfujur Rahman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07110d;--panel:#0d1b15;--panel2:#12251c;--line:rgba(255,255,255,.1);--text:#effcf5;--muted:#9bb8a9;--green:#12b981;--green2:#0a6b4c;--gold:#c9a14a;--red:#e05252}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali",sans-serif;line-height:1.7;padding:28px 16px 70px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:28px;margin-bottom:6px}
+h2{font-size:20px;margin:26px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px}
+label{display:block;font-weight:600;margin:14px 0 5px;font-size:15px}
+input,textarea,select{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:15px}
+input[type=color]{height:46px;padding:4px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 19px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.btn-ghost{border-color:var(--line);background:transparent;color:var(--text)}
+.btn-danger{background:transparent;border-color:var(--red);color:var(--red)}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;transform:none;cursor:not-allowed}
+.book-row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.book-row:last-child{border-bottom:0}
+.swatch{width:44px;height:60px;border-radius:6px;flex:none;display:grid;place-items:center;color:#c9a14a;font-size:18px}
+.book-row .info{flex:1;min-width:0}
+.book-row .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-row .info span{color:var(--muted);font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg{padding:13px 17px;border-radius:12px;margin-top:16px;display:none;font-size:15px}
+.msg.ok{display:block;background:rgba(18,185,129,.15);border:1px solid var(--green)}
+.msg.err{display:block;background:rgba(224,82,82,.13);border:1px solid var(--red)}
+.hidden{display:none}
+ol{padding-left:22px;color:var(--muted);font-size:14.5px}
+ol li{margin:5px 0}
+code{background:var(--panel2);padding:1px 7px;border-radius:6px;font-size:13.5px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div>
+      <h1>🔐 অ্যাডমিন প্যানেল</h1>
+      <p class="muted">বই যোগ, সম্পাদনা ও মুছে ফেলুন — সেভ করলেই ওয়েবসাইটে আপডেট হয়ে যাবে।</p>
+    </div>
+    <button class="btn btn-ghost hidden" id="logoutBtn">লগআউট</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="card" id="loginCard">
+    <h2 style="margin-top:0">লগইন</h2>
+    <p class="muted">আপনার GitHub অ্যাক্সেস টোকেন দিন। টোকেনটি শুধু এই ব্রাউজারেই সংরক্ষিত থাকবে, অন্য কোথাও যাবে না।</p>
+    <label for="tokenInput">GitHub টোকেন (github_pat_… দিয়ে শুরু)</label>
+    <input type="password" id="tokenInput" placeholder="github_pat_xxxxxxxxxxxxxxxx" autocomplete="off">
+    <div style="margin-top:18px"><button class="btn btn-primary" id="loginBtn">লগইন করুন</button></div>
+    <div class="msg" id="loginMsg"></div>
+    <h2>টোকেন কীভাবে বানাবেন (একবারই)</h2>
+    <ol>
+      <li>GitHub-এ লগইন করে যান: <code>github.com/settings/personal-access-tokens/new</code></li>
+      <li>Token name: <code>website-admin</code> · Expiration: <code>1 year</code></li>
+      <li>Repository access: <b>Only select repositories</b> → <code>mimmdmahfuj/vercel</code> বেছে নিন</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+      <li><b>Generate token</b> চেপে টোকেনটি কপি করে উপরে বসান</li>
+    </ol>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0" id="formTitle">নতুন বই যোগ করুন</h2>
+      <label for="fTitle">বইয়ের নাম *</label>
+      <input id="fTitle" placeholder="যেমন: জান্নাতের উচ্ছ্বাস">
+      <label for="fDesc">সংক্ষিপ্ত পরিচিতি</label>
+      <textarea id="fDesc" rows="2" placeholder="বইটি সম্পর্কে এক-দুই লাইন"></textarea>
+      <label for="fDrive">Google Drive PDF লিংক *</label>
+      <input id="fDrive" placeholder="https://drive.google.com/file/d/…/view">
+      <p class="muted" style="font-size:13.5px;margin-top:5px">Drive-এ PDF-টির শেয়ারিং "Anyone with the link" করে লিংকটি বসান।</p>
+      <div class="row">
+        <div><label for="fTop">কভারের উপরের রঙ</label><input type="color" id="fTop" value="#107a57"></div>
+        <div><label for="fBottom">কভারের নিচের রঙ</label><input type="color" id="fBottom" value="#042e20"></div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" id="saveBtn">💾 সেভ করুন</button>
+        <button class="btn btn-ghost hidden" id="cancelEditBtn">বাতিল</button>
+      </div>
+      <div class="msg" id="formMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">বইয়ের তালিকা (<span id="bookCount">০</span>টি)</h2>
+      <div id="bookList"></div>
+      <div class="msg" id="listMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const OWNER = 'mimmdmahfuj', REPO = 'vercel', FILE = 'books.json';
+let token = localStorage.getItem('gh_token') || '';
+let books = [], fileSha = null, editing = -1;
+const $ = id => document.getElementById(id);
+const bn = n => n.toLocaleString('bn-BD');
+
+function msg(id, text, ok){
+  const el = $(id);
+  el.textContent = text;
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  if (ok) setTimeout(() => el.className = 'msg', 5000);
+}
+async function gh(path, opts = {}){
+  const r = await fetch('https://api.github.com' + path, {
+    ...opts,
+    headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', ...(opts.headers || {}) }
+  });
+  if (!r.ok) throw new Error('GitHub: ' + r.status);
+  return r.json();
+}
+async function loadBooks(){
+  const data = await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}`);
+  fileSha = data.sha;
+  books = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))));
+  renderList();
+}
+function renderList(){
+  $('bookCount').textContent = bn(books.length);
+  $('bookList').innerHTML = books.map((b, i) => `
+    <div class="book-row">
+      <div class="swatch" style="background:linear-gradient(165deg,${b.top},${b.bottom})">✦</div>
+      <div class="info"><b>${b.title}</b><span>${b.desc || ''}</span></div>
+      <button class="btn btn-ghost" onclick="editBook(${i})">সম্পাদনা</button>
+      <button class="btn btn-danger" onclick="deleteBook(${i})">মুছুন</button>
+    </div>`).join('') || '<p class="muted">কোনো বই নেই।</p>';
+}
+async function saveBooks(commitMsg){
+  const content = btoa(unescape(encodeURIComponent(JSON.stringify(books, null, 2))));
+  const data = await gh(`/repos/${OWNER}/${REPO}/contents/${FILE}`, {
+    method: 'PUT',
+    body: JSON.stringify({ message: commitMsg, content, sha: fileSha, branch: 'main' })
+  });
+  fileSha = data.content.sha;
+}
+function driveIdFrom(link){
+  const m = link.match(/\/file\/d\/([A-Za-z0-9_-]+)/) || link.match(/[?&]id=([A-Za-z0-9_-]+)/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{20,}$/.test(link.trim()) ? link.trim() : null);
+}
+window.editBook = i => {
+  editing = i;
+  const b = books[i];
+  $('fTitle').value = b.title; $('fDesc').value = b.desc || '';
+  $('fDrive').value = 'https://drive.google.com/file/d/' + b.driveId + '/view';
+  $('fTop').value = b.top; $('fBottom').value = b.bottom;
+  $('formTitle').textContent = 'বই সম্পাদনা: ' + b.title;
+  $('cancelEditBtn').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+window.deleteBook = async i => {
+  if (!confirm('"' + books[i].title + '" বইটি মুছে ফেলবেন?')) return;
+  const removed = books.splice(i, 1)[0];
+  try {
+    await saveBooks('বই মুছে ফেলা হলো: ' + removed.title);
+    renderList();
+    msg('listMsg', '✅ "' + removed.title + '" মুছে ফেলা হয়েছে। ওয়েবসাইটে এক মিনিটের মধ্যে আপডেট হবে।', true);
+  } catch (e) {
+    books.splice(i, 0, removed);
+    msg('listMsg', '❌ মুছতে সমস্যা হয়েছে: ' + e.message, false);
+  }
+};
+function resetForm(){
+  editing = -1;
+  ['fTitle', 'fDesc', 'fDrive'].forEach(id => $(id).value = '');
+  $('fTop').value = '#107a57'; $('fBottom').value = '#042e20';
+  $('formTitle').textContent = 'নতুন বই যোগ করুন';
+  $('cancelEditBtn').classList.add('hidden');
+}
+$('cancelEditBtn').onclick = resetForm;
+$('saveBtn').onclick = async () => {
+  const title = $('fTitle').value.trim();
+  const driveId = driveIdFrom($('fDrive').value.trim());
+  if (!title) return msg('formMsg', '❌ বইয়ের নাম দিন।', false);
+  if (!driveId) return msg('formMsg', '❌ সঠিক Google Drive লিংক দিন।', false);
+  const book = { title, desc: $('fDesc').value.trim(), driveId, top: $('fTop').value, bottom: $('fBottom').value };
+  const isEdit = editing >= 0;
+  if (isEdit) books[editing] = book; else books.unshift(book);
+  $('saveBtn').disabled = true;
+  try {
+    await saveBooks((isEdit ? 'বই সম্পাদনা: ' : 'নতুন বই যোগ: ') + title);
+    renderList(); resetForm();
+    msg('formMsg', '✅ সেভ হয়েছে! ওয়েবসাইটে এক মিনিটের মধ্যে দেখা যাবে।', true);
+  } catch (e) {
+    if (!isEdit) books.shift();
+    msg('formMsg', '❌ সেভ হয়নি: ' + e.message + ' — টোকেনের Contents অনুমতি আছে কিনা দেখুন।', false);
+  }
+  $('saveBtn').disabled = false;
+};
+async function tryLogin(){
+  try {
+    await gh(`/repos/${OWNER}/${REPO}`);
+    await loadBooks();
+    localStorage.setItem('gh_token', token);
+    $('loginCard').classList.add('hidden');
+    $('panel').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+$('loginBtn').onclick = async () => {
+  token = $('tokenInput').value.trim();
+  if (!token) return msg('loginMsg', '❌ টোকেন দিন।', false);
+  $('loginBtn').disabled = true;
+  const ok = await tryLogin();
+  $('loginBtn').disabled = false;
+  if (!ok) msg('loginMsg', '❌ লগইন হয়নি। টোকেনটি ঠিক আছে কিনা এবং vercel রিপোজিটরিতে Contents অনুমতি দেওয়া আছে কিনা দেখুন।', false);
+};
+$('logoutBtn').onclick = () => {
+  localStorage.removeItem('gh_token');
+  location.reload();
+};
+if (token) tryLogin();
+</script>
+</body>
+</html>
