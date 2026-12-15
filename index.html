@@ -1,260 +1,244 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আমাদের ব্র্যান্ড - স্বাগতম</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Md. Mahfujur Rahman — হিসাব-নিকাশের সফটওয়্যার তৈরি করি</title>
+<meta name="description" content="Md. Mahfujur Rahman — Custom Software Developer, Web Developer, WordPress Specialist ও Google Apps Script Developer। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের custom software এবং eCommerce website তৈরি করি।">
+<meta property="og:title" content="Md. Mahfujur Rahman — হিসাব-নিকাশের সফটওয়্যার তৈরি করি">
+<meta property="og:description" content="স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের custom software এবং আধুনিক eCommerce website।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahfujurrahman.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a6b4c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07110d;--panel:#0d1b15;--panel2:#12251c;--line:rgba(255,255,255,.09);
+  --text:#effcf5;--muted:#9bb8a9;--green:#12b981;--green2:#0a6b4c;--gold:#c9a14a;
+  --radius:18px;--max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Inter",sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,17,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:20px;color:#fff}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.3}
+.menu{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.menu a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--green)}
+.hero{padding:84px 0 64px;background:radial-gradient(720px 380px at 85% -60px,rgba(18,185,129,.22),transparent 65%),radial-gradient(560px 320px at -80px 120px,rgba(201,161,74,.14),transparent 65%)}
+.eyebrow{letter-spacing:.18em;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;font-family:"Space Grotesk",sans-serif}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.22;font-weight:800;margin:14px 0 18px}
+h1 .accent{color:var(--green)}
+.lead{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:760px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tag{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.03)}
+section{padding:68px 0}
+.sec-head{max-width:760px;margin-bottom:36px}
+h2{font-size:clamp(27px,4.4vw,40px);line-height:1.3;font-weight:800;margin:10px 0 12px}
+.sec-head p,.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.stat b{font-size:32px;font-family:"Space Grotesk",sans-serif;color:var(--green);display:block;line-height:1.2}
+.stat span{color:var(--muted);font-size:14px}
+.quote{margin-top:26px;padding:22px 26px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(18,185,129,.5);background:var(--panel2)}
+.card .icon{width:48px;height:48px;border-radius:13px;background:rgba(18,185,129,.14);display:grid;place-items:center;font-size:23px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.journey{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px}
+.journey .step-label{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px;font-family:"Space Grotesk",sans-serif}
+.journey h3{font-size:26px;margin:8px 0}
+.journey p{color:var(--muted);max-width:720px}
+.journey-nav{display:flex;align-items:center;gap:14px;margin-top:26px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:20px;cursor:pointer}
+.arrow:hover{border-color:var(--green);color:var(--green)}
+.dots{display:flex;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0}
+.dot.active{background:var(--green);width:26px;border-radius:99px}
+.contact{background:linear-gradient(135deg,rgba(18,185,129,.16),rgba(201,161,74,.10));border:1px solid var(--line);border-radius:24px;padding:42px;text-align:center}
+.contact h2{margin-top:0}
+.contact p{color:var(--muted);max-width:680px;margin:0 auto}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06351c;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.menu{display:none}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:56px 0 44px}section{padding:48px 0}.journey,.contact{padding:26px 20px}.brand small{display:none}}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-top">
-            <div class="container">
-                <div class="header-contact">
-                    <span><i class="fas fa-phone"></i> +880 1XXXXXXXXX</span>
-                    <span><i class="fas fa-envelope"></i> contact@example.com</span>
-                </div>
-                <div class="header-social">
-                    <a href="#"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-instagram"></i></a>
-                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <h1>ডিজিটাল স্থান</h1>
-            </div>
-            <ul class="nav-links">
-                <li><a href="index.html">হোম</a></li>
-                <li><a href="#services">সেবা</a></li>
-                <li><a href="#portfolio">পোর্টফোলিও</a></li>
-                <li><a href="blog.html">ব্লগ</a></li>
-                <li><a href="about.html">সম্পর্কে</a></li>
-                <li><a href="contact.html">যোগাযোগ</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">M</span><span>Md. Mahfujur Rahman<small>Developer · Designer · Consultant</small></span></a>
+    <nav class="menu">
+      <a href="#story">আমার গল্প</a>
+      <a href="#services">সেবা</a>
+      <a href="#journey">যাত্রা</a>
+      <a href="#contact">যোগাযোগ</a>
     </nav>
+    <a class="btn btn-primary" href="#contact">যোগাযোগ করুন</a>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h2>আপনার ব্যবসায়িক স্বপ্ন বাস্তবায়ন করুন</h2>
-            <p>আমরা আপনাকে ডিজিটাল যুগে সফল হতে সাহায্য করি</p>
-            <button class="btn btn-primary">শুরু করুন</button>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">About the Creator</div>
+      <h1>হিসাব-নিকাশের,<br><span class="accent">সফটওয়্যার তৈরি করি।</span></h1>
+      <p class="lead">আমি Md. Mahfujur Rahman — Custom Software Developer, Web Developer, WordPress Specialist এবং Google Apps Script Developer। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের জন্য custom software তৈরি করি; পাশাপাশি আধুনিক eCommerce website এবং ব্যবসায়িক digital system বানাই।</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#story">আমার গল্প জানুন ↓</a>
+        <a class="btn btn-ghost" href="tel:+8801756817643">☎ ০১৭৫৬-৮১৭৬৪৩</a>
+      </div>
+      <div class="tags">
+        <span class="tag">WordPress</span><span class="tag">JavaScript</span><span class="tag">Apps Script</span>
+        <span class="tag">Automation</span><span class="tag">UI / UX</span><span class="tag">Web Apps</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">My Story · আমার গল্প</div>
+        <h2>শেখা থেকে তৈরি করার পথে</h2>
+        <p>আমার যাত্রা শুরু হয়েছে curiosity থেকে — কীভাবে একটি idea-কে website, dashboard বা automation system-এ রূপ দেওয়া যায়। সময়ের সঙ্গে web development, WordPress, Google Workspace এবং business automation আমার কাজের প্রধান ক্ষেত্র হয়ে উঠেছে।</p>
+        <p style="margin-top:12px">প্রতিটি project-এ আমি আগে সমস্যাটি বুঝি, তারপর পরিষ্কার structure, thoughtful interface এবং maintainable technology দিয়ে সমাধান তৈরি করি। আমার কাছে ভালো design মানে শুধু দেখতে সুন্দর নয় — ব্যবহারকারীর কাজ সহজ করে দেওয়া।</p>
+      </div>
+      <div class="quote">“প্রযুক্তি সিস্টেম তৈরি করে। আমি এমন সিস্টেম তৈরি করি, যা মানুষের বাস্তব কাজকে সহজ করে।”</div>
+      <div class="stats">
+        <div class="stat"><b><span class="count" data-to="5">0</span>+</b><span>বছরের শেখা ও কাজ</span></div>
+        <div class="stat"><b><span class="count" data-to="20">0</span>+</b><span>Web projects</span></div>
+        <div class="stat"><b><span class="count" data-to="10">0</span>+</b><span>Digital systems</span></div>
+        <div class="stat"><b>24/7</b><span>Learning mindset</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">Custom Solutions · কাস্টম সমাধান</div>
+        <h2>আপনার কাজের জন্য software তৈরি করি</h2>
+        <p>আপনার প্রতিষ্ঠানের কাজের ধরন বুঝে হিসাব, রিপোর্ট, সদস্য, ফলাফল, বিক্রয় এবং management process এক জায়গায় আনার জন্য custom digital solution তৈরি করি।</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">⌘</div><h3>স্কুল ও মাদ্রাসা ম্যানেজমেন্ট</h3><p>শিক্ষার্থী, শিক্ষক, ফি, attendance, class, guardian ও academic তথ্য ব্যবস্থাপনার software।</p></div>
+        <div class="card"><div class="icon">▣</div><h3>পরীক্ষা ম্যানেজমেন্ট</h3><p>পরীক্ষা, marks, result, marksheet, tabulation, merit list ও report তৈরির system।</p></div>
+        <div class="card"><div class="icon">◎</div><h3>সমিতি ম্যানেজমেন্ট</h3><p>সদস্য, চাঁদা, সঞ্চয়, ঋণ, কিস্তি, লেনদেন ও সদস্যভিত্তিক রিপোর্টের software।</p></div>
+        <div class="card"><div class="icon">◈</div><h3>Investment Management</h3><p>বিনিয়োগ, অংশীদার, জমা, মুনাফা, maturity, payment tracking ও statement system।</p></div>
+        <div class="card"><div class="icon">৳</div><h3>হিসাব-নিকাশের software</h3><p>আয়-ব্যয়, cashbook, ledger, invoice, due, collection ও financial report সহজভাবে পরিচালনা।</p></div>
+        <div class="card"><div class="icon">🛒</div><h3>eCommerce website</h3><p>WooCommerce-ভিত্তিক online store, product, order, payment, delivery ও customer management।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">Journey · যাত্রা</div>
+        <h2>কাজের অভিজ্ঞতার ধাপ</h2>
+        <p>আমার কাজের পথটি দেখতে slider-এর arrow বা নিচের dot ব্যবহার করুন।</p>
+      </div>
+      <div class="journey">
+        <div class="step-label" id="stepLabel"></div>
+        <h3 id="stepTitle"></h3>
+        <p id="stepText"></p>
+        <div class="journey-nav">
+          <button class="arrow" id="prevBtn" aria-label="আগের ধাপ">‹</button>
+          <div class="dots" id="dots"></div>
+          <button class="arrow" id="nextBtn" aria-label="পরের ধাপ">›</button>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2>আমাদের সেবা</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>ওয়েব ডিজাইন</h3>
-                    <p>আধুনিক এবং আকর্ষণীয় ওয়েবসাইট ডিজাইন যা আপনার ব্র্যান্ডকে তুলে ধরে।</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>ওয়েব ডেভেলপমেন্ট</h3>
-                    <p>শক্তিশালী এবং নির্ভরযোগ্য ওয়েব অ্যাপ্লিকেশন তৈরি করি।</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-mobile-alt"></i>
-                    </div>
-                    <h3>মোবাইল এপিকেশন</h3>
-                    <p>মোবাইল-ফার্স্ট ডিজাইন যা সব ডিভাইসে নিখুঁত দেখায়।</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>এসইও অপটিমাইজেশন</h3>
-                    <p>আপনার ওয়েবসাইটকে সার্চ ইঞ্জিনে শীর্ষে নিয়ে আসি।</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>ডিজিটাল মার্কেটিং</h3>
-                    <p>আপনার ব্র্যান্ডের অনলাইন উপস্থিতি বৃদ্ধি করি।</p>
-                </div>
-                <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-headset"></i>
-                    </div>
-                    <h3>কাস্টমার সাপোর্ট</h3>
-                    <p>২৪/৭ গ্রাহক সেবা এবং প্রযুক্তিগত সহায়তা প্রদান করি।</p>
-                </div>
-            </div>
+  <section id="contact" style="padding-top:0">
+    <div class="wrap reveal">
+      <div class="contact">
+        <div class="eyebrow">Let's Connect · যোগাযোগ</div>
+        <h2>আপনার idea নিয়ে কথা বলি।</h2>
+        <p>স্কুল-মাদ্রাসা software, পরীক্ষা management, সমিতি বা investment হিসাব, accounting system এবং WooCommerce eCommerce website — আপনার প্রয়োজনটি জানালে আমরা উপযুক্ত custom solution নিয়ে আলোচনা করতে পারি।</p>
+        <div class="contact-cta">
+          <a class="btn btn-primary" href="tel:+8801756817643">☎ ০১৭৫৬-৮১৭৬৪৩</a>
+          <a class="btn btn-ghost" href="https://wa.me/8801756817643" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a>
+          <a class="btn btn-ghost" href="mailto:mimmd.mahfuj@gmail.com">✉ mimmd.mahfuj@gmail.com</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <h2>আমাদের কাজ</h2>
-            <div class="portfolio-grid">
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <img src="https://via.placeholder.com/300x200?text=প্রকল্প+১" alt="পোর্টফোলিও প্রকল্প ১">
-                        <div class="portfolio-overlay">
-                            <h4>ই-কমার্স প্ল্যাটফর্ম</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <img src="https://via.placeholder.com/300x200?text=প্রকল্প+২" alt="পোর্টফোলিও প্রকল্প ২">
-                        <div class="portfolio-overlay">
-                            <h4>বিজনেস ওয়েবসাইট</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <img src="https://via.placeholder.com/300x200?text=প্রকল্প+৩" alt="পোর্টফোলিও প্রকল্প ৩">
-                        <div class="portfolio-overlay">
-                            <h4>মোবাইল অ্যাপ ইউআই</h4>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-item">
-                    <div class="portfolio-image">
-                        <img src="https://via.placeholder.com/300x200?text=প্রকল্প+৪" alt="পোর্টফোলিও প্রকল্প ৪">
-                        <div class="portfolio-overlay">
-                            <h4>কমিউনিটি পোর্টাল</h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Md. Mahfujur Rahman</div>
+    <div>সাত মসজিদ হাউজিং (ভাঙা মসজিদ), মোহাম্মদপুর, ঢাকা</div>
+  </div>
+</footer>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2>আমাদের সম্পর্কে</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>কেন আমাদের বেছে নিন?</h3>
-                    <p>আমরা একটি প্রতিশ্রুতিবদ্ধ টিম যারা আপনার ডিজিটাল লক্ষ্য অর্জনে সহায়তা করতে প্রস্তুত। আমাদের অভিজ্ঞতা এবং দক্ষতা দিয়ে আমরা আপনার ব্যবসায়িক সাফল্য নিশ্চিত করি।</p>
-                    <ul class="about-list">
-                        <li><i class="fas fa-check-circle"></i> ১০+ বছরের অভিজ্ঞতা</li>
-                        <li><i class="fas fa-check-circle"></i> ৫০০+ সন্তুষ্ট ক্লায়েন্ট</li>
-                        <li><i class="fas fa-check-circle"></i> আধুনিক প্রযুক্তি ব্যবহার করি</li>
-                        <li><i class="fas fa-check-circle"></i> সাশ্রয়ী মূল্যে উচ্চমানের সেবা</li>
-                    </ul>
-                </div>
-                <div class="about-stats">
-                    <div class="stat">
-                        <h4>৫০০+</h4>
-                        <p>সফল প্রকল্প</p>
-                    </div>
-                    <div class="stat">
-                        <h4>২০০+</h4>
-                        <p>সন্তুষ্ট টিম সদস্য</p>
-                    </div>
-                    <div class="stat">
-                        <h4>৯৮%</h4>
-                        <p>ক্লায়েন্ট সন্তুষ্টি</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<a class="wa-float" href="https://wa.me/8801756817643" target="_blank" rel="noopener">WhatsApp</a>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2>আমাদের সাথে যোগাযোগ করুন</h2>
-            <div class="contact-content">
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <input type="text" placeholder="আপনার নাম" required>
-                        <input type="email" placeholder="আপনার ইমেইল" required>
-                        <input type="text" placeholder="বিষয়">
-                        <textarea placeholder="আপনার বার্তা" rows="5" required></textarea>
-                        <button type="submit" class="btn btn-primary">পাঠান</button>
-                    </form>
-                </div>
-                <div class="contact-info">
-                    <div class="info-box">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <h4>ঠিকানা</h4>
-                        <p>ঢাকা, বাংলাদেশ</p>
-                    </div>
-                    <div class="info-box">
-                        <i class="fas fa-phone"></i>
-                        <h4>ফোন</h4>
-                        <p>+880 1XXXXXXXXX</p>
-                    </div>
-                    <div class="info-box">
-                        <i class="fas fa-envelope"></i>
-                        <h4>ইমেইল</h4>
-                        <p>contact@example.com</p>
-                    </div>
-                    <div class="info-box">
-                        <i class="fas fa-clock"></i>
-                        <h4>সময়সূচী</h4>
-                        <p>সোম - শুক্র: ৯:০০ - ১৮:০০</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<script>
+document.getElementById('year').textContent = new Date().toLocaleDateString('bn-BD',{year:'numeric'});
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>আমাদের সম্পর্কে</h4>
-                    <p>আমরা ডিজিটাল সমাধান প্রদানে বিশ্বাস করি যা আপনার ব্যবসায়কে এগিয়ে নিয়ে যায়।</p>
-                </div>
-                <div class="footer-section">
-                    <h4>দ্রুত লিঙ্ক</h4>
-                    <ul>
-                        <li><a href="index.html">হোম</a></li>
-                        <li><a href="#services">সেবা</a></li>
-                        <li><a href="#portfolio">পোর্টফোলিও</a></li>
-                        <li><a href="contact.html">যোগাযোগ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>সোশ্যাল মিডিয়া</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; ২০২৬ ডিজিটাল স্থান। সর্বাধিকার সংরক্ষিত।</p>
-            </div>
-        </div>
-    </footer>
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-    <script src="script.js"></script>
+// Animated counters
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, to = +el.dataset.to; let n = 0;
+  const tick = () => { n++; el.textContent = n.toLocaleString('bn-BD'); if (n < to) setTimeout(tick, 45); };
+  tick(); cio.unobserve(el);
+}), {threshold:.5});
+document.querySelectorAll('.count').forEach(el => cio.observe(el));
+
+// Journey slider
+const steps = [
+  {label:'NOW · বর্তমানে', title:'Web Developer & Consultant', text:'Modern website, WordPress solution এবং digital strategy নিয়ে কাজ করছি — প্রতিটি project-এ design ও technology-কে একসঙ্গে ব্যবহার করি।'},
+  {label:'RECENT', title:'Automation & Management Systems', text:'Google Sheets, Apps Script ও custom dashboard দিয়ে reporting, tracking এবং business operation সহজ করার system তৈরি করছি।'},
+  {label:'EXPANSION', title:'Custom Software Solutions', text:'স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের জন্য প্রয়োজনভিত্তিক software তৈরি করি।'},
+  {label:'BUILDING', title:'eCommerce Development', text:'WooCommerce ভিত্তিক online store, product, order, payment এবং customer management experience তৈরি করি।'},
+  {label:'FOUNDATION', title:'Learning through Building', text:'বাস্তব project তৈরি করতে করতে development, design এবং problem-solving দক্ষতা গড়ে উঠেছে।'}
+];
+let cur = 0, timer;
+const dotsBox = document.getElementById('dots');
+steps.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot'; d.setAttribute('aria-label', 'ধাপ ' + (i+1));
+  d.onclick = () => { show(i); restart(); };
+  dotsBox.appendChild(d);
+});
+function show(i){
+  cur = (i + steps.length) % steps.length;
+  document.getElementById('stepLabel').textContent = steps[cur].label;
+  document.getElementById('stepTitle').textContent = steps[cur].title;
+  document.getElementById('stepText').textContent = steps[cur].text;
+  [...dotsBox.children].forEach((d, j) => d.classList.toggle('active', j === cur));
+}
+function restart(){ clearInterval(timer); timer = setInterval(() => show(cur + 1), 6000); }
+document.getElementById('prevBtn').onclick = () => { show(cur - 1); restart(); };
+document.getElementById('nextBtn').onclick = () => { show(cur + 1); restart(); };
+show(0); restart();
+</script>
 </body>
 </html>
