@@ -1,132 +1,232 @@
 <!doctype html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Md. Mahfujur Rahman — হিসাব-নিকাশের সফটওয়্যার তৈরি করি</title>
-<meta name="description" content="Md. Mahfujur Rahman — Custom Software Developer, Web Developer, WordPress Specialist ও Google Apps Script Developer। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের custom software এবং eCommerce website তৈরি করি।">
+<title>Md. Mahfujur Rahman — সফটওয়্যার ডেভেলপার ও লেখক</title>
+<meta name="description" content="Md. Mahfujur Rahman — Custom Software Developer, Web Developer, WordPress Specialist, Google Apps Script Developer ও ইসলামি বইয়ের লেখক। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের custom software এবং eCommerce website তৈরি করি।">
 <meta property="og:title" content="Md. Mahfujur Rahman — হিসাব-নিকাশের সফটওয়্যার তৈরি করি">
-<meta property="og:description" content="স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের custom software এবং আধুনিক eCommerce website।">
+<meta property="og:description" content="কাস্টম সফটওয়্যার, ওয়েবসাইট ও ইসলামি বই — পরিচিতি, সেবা, বই ও যোগাযোগ।">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mahfujurrahman.vercel.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a6b4c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
 <style>
 :root{
-  --bg:#07110d;--panel:#0d1b15;--panel2:#12251c;--line:rgba(255,255,255,.09);
+  --bg:#07110d;--bg2:#0a1811;--panel:#0d1b15;--panel2:#12251c;--line:rgba(255,255,255,.09);
   --text:#effcf5;--muted:#9bb8a9;--green:#12b981;--green2:#0a6b4c;--gold:#c9a14a;
-  --radius:18px;--max:1120px;
+  --header:rgba(7,17,13,.86);--shadow:0 24px 60px rgba(0,0,0,.45);--radius:18px;--max:1140px;
+}
+[data-theme="light"]{
+  --bg:#f4f8f5;--bg2:#eaf2ec;--panel:#ffffff;--panel2:#f0f7f2;--line:rgba(10,60,40,.12);
+  --text:#0c2418;--muted:#4c6a5a;--header:rgba(244,248,245,.88);--shadow:0 24px 50px rgba(10,60,40,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Inter",sans-serif;line-height:1.7;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Inter",sans-serif;line-height:1.75;overflow-x:hidden;transition:background .4s,color .4s}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:50;background:rgba(7,17,13,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+header{position:sticky;top:0;z-index:60;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800}
-.brand .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:20px;color:#fff}
+.brand .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;font-family:"Space Grotesk",sans-serif;font-size:21px;color:#fff;box-shadow:0 8px 22px rgba(18,185,129,.35)}
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.3}
 .menu{display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.menu a{position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--green);transition:width .3s}
 .menu a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s;border:1px solid transparent}
-.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
-.btn-primary:hover{transform:translateY(-2px)}
-.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.btn-ghost:hover{border-color:var(--green)}
-.hero{padding:84px 0 64px;background:radial-gradient(720px 380px at 85% -60px,rgba(18,185,129,.22),transparent 65%),radial-gradient(560px 320px at -80px 120px,rgba(201,161,74,.14),transparent 65%)}
+.menu a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:10px}
+.theme-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:19px;cursor:pointer;transition:.3s;display:grid;place-items:center}
+.theme-btn:hover{transform:rotate(20deg) scale(1.06);border-color:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 21px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;box-shadow:0 10px 26px rgba(18,185,129,.32)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(18,185,129,.42)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+.btn-ghost:hover{border-color:var(--green);transform:translateY(-3px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important}
+
+/* HERO */
+.hero{position:relative;padding:92px 0 70px;overflow:hidden;background:var(--bg2)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 11s ease-in-out infinite}
+.orb1{width:460px;height:460px;background:rgba(18,185,129,.35);top:-180px;right:-80px}
+.orb2{width:380px;height:380px;background:rgba(201,161,74,.28);bottom:-200px;left:-90px;animation-delay:-4s}
+.orb3{width:240px;height:240px;background:rgba(18,185,129,.22);top:38%;left:44%;animation-delay:-7s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-34px,38px) scale(1.08)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
 .eyebrow{letter-spacing:.18em;font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;font-family:"Space Grotesk",sans-serif}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.22;font-weight:800;margin:14px 0 18px}
-h1 .accent{color:var(--green)}
-.lead{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:760px}
+h1{font-size:clamp(37px,6vw,64px);line-height:1.22;font-weight:800;margin:14px 0 18px}
+h1 .accent{background:linear-gradient(90deg,var(--green),var(--gold),var(--green));background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:220% center}}
+.lead{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:720px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.tag{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.03)}
-section{padding:68px 0}
-.sec-head{max-width:760px;margin-bottom:36px}
-h2{font-size:clamp(27px,4.4vw,40px);line-height:1.3;font-weight:800;margin:10px 0 12px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.tag{padding:7px 15px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--muted);background:var(--panel);transition:.25s}
+.tag:hover{border-color:var(--green);color:var(--text);transform:translateY(-3px)}
+.hero-photo{position:relative;animation:riseIn 1.1s ease both}
+.hero-photo img{width:100%;height:480px;object-fit:cover;border-radius:26px;box-shadow:var(--shadow);display:block}
+.hero-photo::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(180deg,transparent 55%,rgba(4,20,13,.55))}
+.float-card{position:absolute;z-index:2;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 18px;box-shadow:var(--shadow);animation:bob 5s ease-in-out infinite}
+.float-card b{display:block;font-size:16px;line-height:1.35}
+.float-card span{color:var(--muted);font-size:13px}
+.fc1{left:-24px;bottom:44px}
+.fc2{right:-14px;top:34px;animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.fade-up{animation:riseIn .95s ease both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:15px 0}
+.marquee-track{display:flex;gap:52px;width:max-content;animation:scroll 30s linear infinite;font-weight:700;color:var(--muted);white-space:nowrap}
+.marquee-track span b{color:var(--green)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{padding:76px 0}
+.sec-head{max-width:780px;margin-bottom:38px}
+h2{font-size:clamp(28px,4.4vw,42px);line-height:1.3;font-weight:800;margin:10px 0 12px}
 .sec-head p,.muted{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
-.stat b{font-size:32px;font-family:"Space Grotesk",sans-serif;color:var(--green);display:block;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-6px);border-color:rgba(18,185,129,.55)}
+.stat b{font-size:34px;font-family:"Space Grotesk",sans-serif;color:var(--green);display:block;line-height:1.2}
 .stat span{color:var(--muted);font-size:14px}
-.quote{margin-top:26px;padding:22px 26px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;font-size:18px}
+.quote{margin-top:28px;padding:24px 28px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 var(--radius) var(--radius) 0;font-size:19px;font-weight:600}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.story-grid img{width:100%;height:400px;object-fit:cover;border-radius:24px;box-shadow:var(--shadow);display:block}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:rgba(18,185,129,.5);background:var(--panel2)}
-.card .icon{width:48px;height:48px;border-radius:13px;background:rgba(18,185,129,.14);display:grid;place-items:center;font-size:23px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.3s;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px 200px at var(--mx,50%) var(--my,0%),rgba(18,185,129,.16),transparent 65%);opacity:0;transition:.35s;pointer-events:none}
+.card:hover{transform:translateY(-7px);border-color:rgba(18,185,129,.55);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(18,185,129,.25),rgba(201,161,74,.18));display:grid;place-items:center;font-size:24px;margin-bottom:17px}
 .card h3{font-size:19px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
-.journey{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px}
+
+/* BOOKS */
+.books-band{background:var(--bg2);border-block:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.book{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:center;transition:.35s}
+.book:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:rgba(201,161,74,.55)}
+.cover{height:300px;border-radius:12px 18px 18px 12px;margin:0 auto 20px;max-width:215px;display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px;color:#fdf6e3;position:relative;overflow:hidden;box-shadow:10px 16px 34px rgba(0,0,0,.38);transition:.45s;transform-style:preserve-3d}
+.book:hover .cover{transform:perspective(800px) rotateY(-13deg) rotateX(3deg) translateY(-5px)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.14),rgba(0,0,0,.22))}
+.cover::after{content:"✦ ✦ ✦";letter-spacing:.5em;font-size:12px;opacity:.75}
+.cover .orn{font-size:30px}
+.cover h3{font-size:23px;line-height:1.45;font-weight:800}
+.cover .author{font-size:14px;opacity:.9}
+.c1{background:linear-gradient(160deg,#0a6b4c,#063d2b 70%)}
+.c2{background:linear-gradient(160deg,#7a5410,#4a3206 70%)}
+.c3{background:linear-gradient(160deg,#14532d,#0b2e1a 70%)}
+.book h4{font-size:18px;margin-bottom:6px}
+.book p{color:var(--muted);font-size:14.5px;margin-bottom:17px}
+.book-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.books-note{margin-top:26px;text-align:center;color:var(--muted);font-size:15px}
+
+/* JOURNEY */
+.journey{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:38px;box-shadow:var(--shadow)}
 .journey .step-label{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:13px;font-family:"Space Grotesk",sans-serif}
-.journey h3{font-size:26px;margin:8px 0}
-.journey p{color:var(--muted);max-width:720px}
-.journey-nav{display:flex;align-items:center;gap:14px;margin-top:26px}
-.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:20px;cursor:pointer}
-.arrow:hover{border-color:var(--green);color:var(--green)}
+.journey h3{font-size:27px;margin:8px 0}
+.journey p{color:var(--muted);max-width:740px}
+.journey-nav{display:flex;align-items:center;gap:14px;margin-top:28px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--text);font-size:21px;cursor:pointer;transition:.25s}
+.arrow:hover{border-color:var(--green);color:var(--green);transform:scale(1.1)}
 .dots{display:flex;gap:8px}
-.dot{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0}
-.dot.active{background:var(--green);width:26px;border-radius:99px}
-.contact{background:linear-gradient(135deg,rgba(18,185,129,.16),rgba(201,161,74,.10));border:1px solid var(--line);border-radius:24px;padding:42px;text-align:center}
+.dot{width:10px;height:10px;border-radius:50%;border:0;background:var(--muted);opacity:.4;cursor:pointer;padding:0;transition:.3s}
+.dot.active{background:var(--green);opacity:1;width:28px;border-radius:99px}
+.slide-anim{animation:slideIn .55s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+
+/* CONTACT */
+.contact{background:linear-gradient(135deg,rgba(18,185,129,.17),rgba(201,161,74,.12));border:1px solid var(--line);border-radius:26px;padding:48px;text-align:center;box-shadow:var(--shadow)}
 .contact h2{margin-top:0}
-.contact p{color:var(--muted);max-width:680px;margin:0 auto}
-.contact-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
-footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);font-size:14px}
+.contact p{color:var(--muted);max-width:700px;margin:0 auto}
+.contact-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:32px 0 96px;color:var(--muted);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06351c;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#06351c;font-weight:800;padding:13px 21px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.4);animation:bob 4.5s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(30px);transition:.85s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.menu{display:none}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.hero{padding:56px 0 44px}section{padding:48px 0}.journey,.contact{padding:26px 20px}.brand small{display:none}}
+@media(max-width:900px){.hero-grid,.story-grid{grid-template-columns:1fr}.hero-photo img{height:360px}.grid,.book-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.menu{display:none}.fc1{left:10px}.fc2{right:10px}}
+@media(max-width:560px){.grid,.book-grid{grid-template-columns:1fr}.hero{padding:58px 0 46px}section{padding:52px 0}.journey,.contact{padding:28px 20px}.brand small{display:none}.nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">M</span><span>Md. Mahfujur Rahman<small>Developer · Designer · Consultant</small></span></a>
+    <a class="brand" href="#top"><span class="mark">M</span><span>Md. Mahfujur Rahman<small>Developer · Designer · Author</small></span></a>
     <nav class="menu">
       <a href="#story">আমার গল্প</a>
       <a href="#services">সেবা</a>
+      <a href="#books">বই</a>
       <a href="#journey">যাত্রা</a>
       <a href="#contact">যোগাযোগ</a>
     </nav>
-    <a class="btn btn-primary" href="#contact">যোগাযোগ করুন</a>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="ডার্ক / লাইট মোড বদলান" title="ডার্ক / লাইট মোড">☀️</button>
+      <a class="btn btn-primary" href="#contact">যোগাযোগ করুন</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <div class="eyebrow">About the Creator</div>
-      <h1>হিসাব-নিকাশের,<br><span class="accent">সফটওয়্যার তৈরি করি।</span></h1>
-      <p class="lead">আমি Md. Mahfujur Rahman — Custom Software Developer, Web Developer, WordPress Specialist এবং Google Apps Script Developer। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের জন্য custom software তৈরি করি; পাশাপাশি আধুনিক eCommerce website এবং ব্যবসায়িক digital system বানাই।</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#story">আমার গল্প জানুন ↓</a>
-        <a class="btn btn-ghost" href="tel:+8801756817643">☎ ০১৭৫৬-৮১৭৬৪৩</a>
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow fade-up">সফটওয়্যার ডেভেলপার · লেখক · পরামর্শক</div>
+        <h1 class="fade-up d1">হিসাব-নিকাশের,<br><span class="accent">সফটওয়্যার তৈরি করি।</span></h1>
+        <p class="lead fade-up d2">আমি <strong>Md. Mahfujur Rahman</strong> — কাস্টম সফটওয়্যার ডেভেলপার, ওয়েব ডেভেলপার, WordPress বিশেষজ্ঞ এবং Google Apps Script ডেভেলপার। স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, বিনিয়োগ ও হিসাব-নিকাশের জন্য প্রতিষ্ঠানভিত্তিক সফটওয়্যার তৈরি করি; পাশাপাশি আধুনিক eCommerce ওয়েবসাইট গড়ে তুলি এবং ইসলামি বই লিখি।</p>
+        <div class="hero-cta fade-up d3">
+          <a class="btn btn-primary" href="#services">আমার সেবা দেখুন ↓</a>
+          <a class="btn btn-ghost" href="#books">📚 আমার বই</a>
+          <a class="btn btn-ghost" href="tel:+8801756817643">☎ ০১৭৫৬-৮১৭৬৪৩</a>
+        </div>
+        <div class="tags fade-up d4">
+          <span class="tag">WordPress</span><span class="tag">JavaScript</span><span class="tag">Apps Script</span>
+          <span class="tag">Automation</span><span class="tag">UI / UX</span><span class="tag">Web Apps</span><span class="tag">ইসলামি বই</span>
+        </div>
       </div>
-      <div class="tags">
-        <span class="tag">WordPress</span><span class="tag">JavaScript</span><span class="tag">Apps Script</span>
-        <span class="tag">Automation</span><span class="tag">UI / UX</span><span class="tag">Web Apps</span>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1100&q=80" alt="সফটওয়্যার ডেভেলপমেন্টের কাজ" loading="eager">
+        <div class="float-card fc1"><b>২০+ ওয়েব প্রজেক্ট</b><span>সফলভাবে সম্পন্ন</span></div>
+        <div class="float-card fc2"><b>১০+ ডিজিটাল সিস্টেম</b><span>প্রতিষ্ঠানের জন্য তৈরি</span></div>
       </div>
     </div>
   </div>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span><b>✦</b> স্কুল ও মাদ্রাসা ম্যানেজমেন্ট</span><span><b>✦</b> পরীক্ষা ম্যানেজমেন্ট</span>
+      <span><b>✦</b> সমিতি ম্যানেজমেন্ট</span><span><b>✦</b> Investment Management</span>
+      <span><b>✦</b> হিসাব-নিকাশের সফটওয়্যার</span><span><b>✦</b> eCommerce ওয়েবসাইট</span>
+      <span><b>✦</b> ইসলামি বই</span><span><b>✦</b> Google Apps Script Automation</span>
+    </div>
+  </div>
+
   <section id="story">
-    <div class="wrap reveal">
-      <div class="sec-head">
-        <div class="eyebrow">My Story · আমার গল্প</div>
-        <h2>শেখা থেকে তৈরি করার পথে</h2>
-        <p>আমার যাত্রা শুরু হয়েছে curiosity থেকে — কীভাবে একটি idea-কে website, dashboard বা automation system-এ রূপ দেওয়া যায়। সময়ের সঙ্গে web development, WordPress, Google Workspace এবং business automation আমার কাজের প্রধান ক্ষেত্র হয়ে উঠেছে।</p>
-        <p style="margin-top:12px">প্রতিটি project-এ আমি আগে সমস্যাটি বুঝি, তারপর পরিষ্কার structure, thoughtful interface এবং maintainable technology দিয়ে সমাধান তৈরি করি। আমার কাছে ভালো design মানে শুধু দেখতে সুন্দর নয় — ব্যবহারকারীর কাজ সহজ করে দেওয়া।</p>
+    <div class="wrap">
+      <div class="story-grid reveal">
+        <div>
+          <div class="eyebrow">My Story · আমার গল্প</div>
+          <h2>শেখা থেকে তৈরি করার পথে</h2>
+          <p class="muted">আমার যাত্রা শুরু হয়েছিল একটি সহজ কৌতূহল থেকে — কীভাবে একটি ধারণাকে ওয়েবসাইট, ড্যাশবোর্ড কিংবা অটোমেশন সিস্টেমে রূপ দেওয়া যায়। সময়ের সঙ্গে ওয়েব ডেভেলপমেন্ট, WordPress, Google Workspace এবং ব্যবসায়িক অটোমেশন হয়ে উঠেছে আমার কাজের প্রধান ক্ষেত্র।</p>
+          <p class="muted" style="margin-top:12px">প্রতিটি প্রজেক্টে আমি সবার আগে সমস্যাটি গভীরভাবে বুঝি; তারপর পরিষ্কার কাঠামো, যত্নশীল ইন্টারফেস এবং টেকসই প্রযুক্তি দিয়ে সমাধান তৈরি করি। আমার কাছে ভালো ডিজাইন মানে শুধু দেখতে সুন্দর হওয়া নয় — ব্যবহারকারীর প্রতিদিনের কাজ সহজ করে দেওয়া।</p>
+          <div class="quote">“প্রযুক্তি সিস্টেম তৈরি করে। আমি এমন সিস্টেম তৈরি করি, যা মানুষের বাস্তব কাজকে সহজ করে।”</div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=80" alt="আধুনিক কর্মপরিবেশ" loading="lazy">
       </div>
-      <div class="quote">“প্রযুক্তি সিস্টেম তৈরি করে। আমি এমন সিস্টেম তৈরি করি, যা মানুষের বাস্তব কাজকে সহজ করে।”</div>
-      <div class="stats">
-        <div class="stat"><b><span class="count" data-to="5">0</span>+</b><span>বছরের শেখা ও কাজ</span></div>
-        <div class="stat"><b><span class="count" data-to="20">0</span>+</b><span>Web projects</span></div>
-        <div class="stat"><b><span class="count" data-to="10">0</span>+</b><span>Digital systems</span></div>
-        <div class="stat"><b>24/7</b><span>Learning mindset</span></div>
+      <div class="stats reveal">
+        <div class="stat"><b><span class="count" data-to="5">০</span>+</b><span>বছরের শেখা ও কাজের অভিজ্ঞতা</span></div>
+        <div class="stat"><b><span class="count" data-to="20">০</span>+</b><span>ওয়েব প্রজেক্ট সম্পন্ন</span></div>
+        <div class="stat"><b><span class="count" data-to="10">০</span>+</b><span>ডিজিটাল সিস্টেম তৈরি</span></div>
+        <div class="stat"><b>24/7</b><span>শেখার মানসিকতা</span></div>
       </div>
     </div>
   </section>
@@ -135,31 +235,64 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
     <div class="wrap reveal">
       <div class="sec-head">
         <div class="eyebrow">Custom Solutions · কাস্টম সমাধান</div>
-        <h2>আপনার কাজের জন্য software তৈরি করি</h2>
-        <p>আপনার প্রতিষ্ঠানের কাজের ধরন বুঝে হিসাব, রিপোর্ট, সদস্য, ফলাফল, বিক্রয় এবং management process এক জায়গায় আনার জন্য custom digital solution তৈরি করি।</p>
+        <h2>আপনার প্রতিষ্ঠানের জন্য সফটওয়্যার তৈরি করি</h2>
+        <p>আপনার প্রতিষ্ঠানের কাজের ধরন বুঝে হিসাব, রিপোর্ট, সদস্য, ফলাফল, বিক্রয় ও ব্যবস্থাপনার পুরো প্রক্রিয়াকে এক জায়গায় আনার জন্য কাস্টম ডিজিটাল সমাধান তৈরি করি — যাতে কাগজ-কলমের ঝামেলা কমে, আর সিদ্ধান্ত নেওয়া হয় সঠিক তথ্যের ভিত্তিতে।</p>
       </div>
       <div class="grid">
-        <div class="card"><div class="icon">⌘</div><h3>স্কুল ও মাদ্রাসা ম্যানেজমেন্ট</h3><p>শিক্ষার্থী, শিক্ষক, ফি, attendance, class, guardian ও academic তথ্য ব্যবস্থাপনার software।</p></div>
-        <div class="card"><div class="icon">▣</div><h3>পরীক্ষা ম্যানেজমেন্ট</h3><p>পরীক্ষা, marks, result, marksheet, tabulation, merit list ও report তৈরির system।</p></div>
-        <div class="card"><div class="icon">◎</div><h3>সমিতি ম্যানেজমেন্ট</h3><p>সদস্য, চাঁদা, সঞ্চয়, ঋণ, কিস্তি, লেনদেন ও সদস্যভিত্তিক রিপোর্টের software।</p></div>
-        <div class="card"><div class="icon">◈</div><h3>Investment Management</h3><p>বিনিয়োগ, অংশীদার, জমা, মুনাফা, maturity, payment tracking ও statement system।</p></div>
-        <div class="card"><div class="icon">৳</div><h3>হিসাব-নিকাশের software</h3><p>আয়-ব্যয়, cashbook, ledger, invoice, due, collection ও financial report সহজভাবে পরিচালনা।</p></div>
-        <div class="card"><div class="icon">🛒</div><h3>eCommerce website</h3><p>WooCommerce-ভিত্তিক online store, product, order, payment, delivery ও customer management।</p></div>
+        <div class="card"><div class="icon">⌘</div><h3>স্কুল ও মাদ্রাসা ম্যানেজমেন্ট</h3><p>শিক্ষার্থী, শিক্ষক, ফি কালেকশন, উপস্থিতি, জামাত/শ্রেণি ও অভিভাবক পোর্টালসহ পূর্ণাঙ্গ শিক্ষা-ব্যবস্থাপনা সফটওয়্যার।</p></div>
+        <div class="card"><div class="icon">▣</div><h3>পরীক্ষা ম্যানেজমেন্ট</h3><p>পরীক্ষা, নম্বর এন্ট্রি, ফলাফল, মার্কশিট, ট্যাবুলেশন ও মেধা তালিকা — সবকিছু স্বয়ংক্রিয় ও নির্ভুলভাবে।</p></div>
+        <div class="card"><div class="icon">◎</div><h3>সমিতি ম্যানেজমেন্ট</h3><p>সদস্য, চাঁদা, সঞ্চয়, ঋণ, কিস্তি ও লেনদেনের হিসাব এবং সদস্যভিত্তিক রিপোর্ট এক সিস্টেমেই।</p></div>
+        <div class="card"><div class="icon">◈</div><h3>Investment Management</h3><p>বিনিয়োগ, অংশীদার, জমা, মুনাফা বণ্টন, মেয়াদ ও পেমেন্ট ট্র্যাকিংয়ের স্বচ্ছ হিসাব ব্যবস্থা।</p></div>
+        <div class="card"><div class="icon">৳</div><h3>হিসাব-নিকাশের সফটওয়্যার</h3><p>আয়-ব্যয়, ক্যাশবুক, লেজার, ইনভয়েস, বকেয়া ও কালেকশন — আর্থিক রিপোর্টসহ সহজ পরিচালনা।</p></div>
+        <div class="card"><div class="icon">🛒</div><h3>eCommerce ওয়েবসাইট</h3><p>WooCommerce-ভিত্তিক অনলাইন স্টোর — পণ্য, অর্ডার, পেমেন্ট, ডেলিভারি ও গ্রাহক ব্যবস্থাপনাসহ।</p></div>
       </div>
     </div>
   </section>
 
-  <section id="journey" style="padding-top:0">
+  <section id="books" class="books-band">
+    <div class="wrap reveal">
+      <div class="sec-head">
+        <div class="eyebrow">My Books · আমার বই</div>
+        <h2>ইসলামি বই ও লেখালেখি</h2>
+        <p>প্রযুক্তির পাশাপাশি আমি ইসলামি বিষয়ে বই লিখি। এখানে আমার বইগুলোর কভার ও PDF সংস্করণ পাওয়া যাবে — যাতে পাঠক সহজে পড়তে ও সংগ্রহ করতে পারেন।</p>
+      </div>
+      <div class="book-grid">
+        <div class="book">
+          <div class="cover c1"><div class="orn">☪</div><h3>বইয়ের নাম<br>শীঘ্রই আসছে</h3><div class="author">Md. Mahfujur Rahman</div></div>
+          <h4>প্রথম বই</h4>
+          <p>বইয়ের সংক্ষিপ্ত পরিচিতি এখানে যোগ করা হবে।</p>
+          <div class="book-actions"><button class="btn btn-primary" disabled>📄 PDF ডাউনলোড</button></div>
+        </div>
+        <div class="book">
+          <div class="cover c2"><div class="orn">۞</div><h3>বইয়ের নাম<br>শীঘ্রই আসছে</h3><div class="author">Md. Mahfujur Rahman</div></div>
+          <h4>দ্বিতীয় বই</h4>
+          <p>বইয়ের সংক্ষিপ্ত পরিচিতি এখানে যোগ করা হবে।</p>
+          <div class="book-actions"><button class="btn btn-primary" disabled>📄 PDF ডাউনলোড</button></div>
+        </div>
+        <div class="book">
+          <div class="cover c3"><div class="orn">✦</div><h3>বইয়ের নাম<br>শীঘ্রই আসছে</h3><div class="author">Md. Mahfujur Rahman</div></div>
+          <h4>তৃতীয় বই</h4>
+          <p>বইয়ের সংক্ষিপ্ত পরিচিতি এখানে যোগ করা হবে।</p>
+          <div class="book-actions"><button class="btn btn-primary" disabled>📄 PDF ডাউনলোড</button></div>
+        </div>
+      </div>
+      <p class="books-note">বইগুলোর আসল কভার ও PDF শীঘ্রই এখানে যোগ করা হবে, ইনশাআল্লাহ।</p>
+    </div>
+  </section>
+
+  <section id="journey">
     <div class="wrap reveal">
       <div class="sec-head">
         <div class="eyebrow">Journey · যাত্রা</div>
         <h2>কাজের অভিজ্ঞতার ধাপ</h2>
-        <p>আমার কাজের পথটি দেখতে slider-এর arrow বা নিচের dot ব্যবহার করুন।</p>
+        <p>আমার পেশাগত যাত্রার প্রতিটি ধাপ দেখতে তীর চিহ্ন বা নিচের ডট ব্যবহার করুন।</p>
       </div>
       <div class="journey">
-        <div class="step-label" id="stepLabel"></div>
-        <h3 id="stepTitle"></h3>
-        <p id="stepText"></p>
+        <div id="slideBox">
+          <div class="step-label" id="stepLabel"></div>
+          <h3 id="stepTitle"></h3>
+          <p id="stepText"></p>
+        </div>
         <div class="journey-nav">
           <button class="arrow" id="prevBtn" aria-label="আগের ধাপ">‹</button>
           <div class="dots" id="dots"></div>
@@ -173,8 +306,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
     <div class="wrap reveal">
       <div class="contact">
         <div class="eyebrow">Let's Connect · যোগাযোগ</div>
-        <h2>আপনার idea নিয়ে কথা বলি।</h2>
-        <p>স্কুল-মাদ্রাসা software, পরীক্ষা management, সমিতি বা investment হিসাব, accounting system এবং WooCommerce eCommerce website — আপনার প্রয়োজনটি জানালে আমরা উপযুক্ত custom solution নিয়ে আলোচনা করতে পারি।</p>
+        <h2>আপনার ধারণা নিয়ে কথা বলি।</h2>
+        <p>স্কুল-মাদ্রাসার সফটওয়্যার, পরীক্ষা ব্যবস্থাপনা, সমিতি বা বিনিয়োগের হিসাব, অ্যাকাউন্টিং সিস্টেম কিংবা WooCommerce eCommerce ওয়েবসাইট — আপনার প্রয়োজনটি জানালে আমরা উপযুক্ত কাস্টম সমাধান নিয়ে আলোচনা করতে পারি।</p>
         <div class="contact-cta">
           <a class="btn btn-primary" href="tel:+8801756817643">☎ ০১৭৫৬-৮১৭৬৪৩</a>
           <a class="btn btn-ghost" href="https://wa.me/8801756817643" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a>
@@ -187,7 +320,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
 
 <footer>
   <div class="wrap foot">
-    <div>© <span id="year"></span> Md. Mahfujur Rahman</div>
+    <div>© <span id="year"></span> Md. Mahfujur Rahman — সর্বস্বত্ব সংরক্ষিত</div>
     <div>সাত মসজিদ হাউজিং (ভাঙা মসজিদ), মোহাম্মদপুর, ঢাকা</div>
   </div>
 </footer>
@@ -197,10 +330,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 90px;color:var(--muted);f
 <script>
 document.getElementById('year').textContent = new Date().toLocaleDateString('bn-BD',{year:'numeric'});
 
+// Dark / light toggle
+const themeBtn = document.getElementById('themeBtn');
+function paintThemeBtn(){ themeBtn.textContent = document.documentElement.dataset.theme === 'light' ? '🌙' : '☀️'; }
+paintThemeBtn();
+themeBtn.onclick = () => {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try{ localStorage.setItem('theme', next); }catch(e){}
+  paintThemeBtn();
+};
+
+// Marquee duplicate for seamless loop
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+
 // Scroll reveal
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), {threshold:.12});
+}), {threshold:.1});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 // Animated counters
@@ -212,13 +360,22 @@ const cio = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold:.5});
 document.querySelectorAll('.count').forEach(el => cio.observe(el));
 
+// Card glow follows mouse
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
 // Journey slider
 const steps = [
-  {label:'NOW · বর্তমানে', title:'Web Developer & Consultant', text:'Modern website, WordPress solution এবং digital strategy নিয়ে কাজ করছি — প্রতিটি project-এ design ও technology-কে একসঙ্গে ব্যবহার করি।'},
-  {label:'RECENT', title:'Automation & Management Systems', text:'Google Sheets, Apps Script ও custom dashboard দিয়ে reporting, tracking এবং business operation সহজ করার system তৈরি করছি।'},
-  {label:'EXPANSION', title:'Custom Software Solutions', text:'স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, investment ও হিসাব-নিকাশের জন্য প্রয়োজনভিত্তিক software তৈরি করি।'},
-  {label:'BUILDING', title:'eCommerce Development', text:'WooCommerce ভিত্তিক online store, product, order, payment এবং customer management experience তৈরি করি।'},
-  {label:'FOUNDATION', title:'Learning through Building', text:'বাস্তব project তৈরি করতে করতে development, design এবং problem-solving দক্ষতা গড়ে উঠেছে।'}
+  {label:'NOW · বর্তমানে', title:'ওয়েব ডেভেলপার ও পরামর্শক', text:'আধুনিক ওয়েবসাইট, WordPress সমাধান এবং ডিজিটাল কৌশল নিয়ে কাজ করছি — প্রতিটি প্রজেক্টে ডিজাইন ও প্রযুক্তিকে একসঙ্গে কাজে লাগাই।'},
+  {label:'RECENT · সাম্প্রতিক', title:'অটোমেশন ও ম্যানেজমেন্ট সিস্টেম', text:'Google Sheets, Apps Script ও কাস্টম ড্যাশবোর্ড দিয়ে রিপোর্টিং, ট্র্যাকিং এবং প্রতিষ্ঠানের দৈনন্দিন কাজ সহজ করার সিস্টেম তৈরি করছি।'},
+  {label:'EXPANSION · সম্প্রসারণ', title:'কাস্টম সফটওয়্যার সমাধান', text:'স্কুল-মাদ্রাসা, পরীক্ষা, সমিতি, বিনিয়োগ ও হিসাব-নিকাশের জন্য প্রতিষ্ঠানের প্রয়োজন অনুযায়ী সফটওয়্যার তৈরি করি।'},
+  {label:'BUILDING · নির্মাণ', title:'eCommerce ডেভেলপমেন্ট', text:'WooCommerce-ভিত্তিক অনলাইন স্টোর তৈরি করি — পণ্য, অর্ডার, পেমেন্ট ও গ্রাহক ব্যবস্থাপনার পূর্ণাঙ্গ অভিজ্ঞতাসহ।'},
+  {label:'FOUNDATION · ভিত্তি', title:'তৈরি করতে করতেই শেখা', text:'বাস্তব প্রজেক্ট হাতে-কলমে তৈরি করতে করতে ডেভেলপমেন্ট, ডিজাইন ও সমস্যা সমাধানের দক্ষতা গড়ে উঠেছে।'}
 ];
 let cur = 0, timer;
 const dotsBox = document.getElementById('dots');
@@ -230,6 +387,8 @@ steps.forEach((_, i) => {
 });
 function show(i){
   cur = (i + steps.length) % steps.length;
+  const box = document.getElementById('slideBox');
+  box.classList.remove('slide-anim'); void box.offsetWidth; box.classList.add('slide-anim');
   document.getElementById('stepLabel').textContent = steps[cur].label;
   document.getElementById('stepTitle').textContent = steps[cur].title;
   document.getElementById('stepText').textContent = steps[cur].text;
